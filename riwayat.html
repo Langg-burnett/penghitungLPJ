@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Penilaian LPJ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-container">
+            <i class="fa-solid fa-feather-pointed logo-icon"></i>
+            <span class="logo-text">LPJ Assessor</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html"><i class="fa-solid fa-calculator"></i> Hitung</a>
+            <a href="riwayat.html" class="active"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="card form-card" style="max-width: 800px;">
+            <div class="history-header">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Penilaian</h2>
+                <button id="clearHistoryBtn" class="btn-danger" style="display: none;">
+                    <i class="fa-solid fa-trash-can"></i> Hapus Semua
+                </button>
+            </div>
+
+            <div id="historyContainer" class="history-list">
+                <!-- History items will be populated here via JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <div id="toast">Notifikasi</div>
+
+    <script src="assets/js/script.js"></script>
+    <script>
+        // Load history when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadHistory();
+            
+            document.getElementById('clearHistoryBtn').addEventListener('click', function() {
+                if (confirm('Apakah Anda yakin ingin menghapus semua riwayat? Data tidak dapat dikembalikan.')) {
+                    clearHistory();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
